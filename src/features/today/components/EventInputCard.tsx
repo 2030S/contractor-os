@@ -11,25 +11,24 @@ export default function EventInputCard({
   const [message, setMessage] = useState("");
 
   const handleSubmit = () => {
-    if (!message.trim()) return;
+    const text = message.trim();
 
-    onSubmit(message);
+    if (!text) return;
+
+    onSubmit(text);
 
     setMessage("");
   };
 
   return (
     <Card className="mt-5">
-
-      <h2 className="text-xl font-semibold">
-        شنو وقع؟
-      </h2>
+      <h2 className="text-xl font-semibold">شنو وقع اليوم؟</h2>
 
       <textarea
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        placeholder="احكي شنو وقع..."
-        rows={7}
+        placeholder="مثال: مشيت عند أحمد وخديت دفعة 3000 درهم..."
+        rows={6}
         className="
           mt-4
           w-full
@@ -39,27 +38,27 @@ export default function EventInputCard({
           border-gray-200
           p-4
           outline-none
+          focus:border-blue-500
         "
       />
 
       <div className="mt-4 flex justify-end">
-
         <button
           onClick={handleSubmit}
           className="
-            rounded-full
+            rounded-xl
             bg-blue-600
             px-6
             py-3
+            font-medium
             text-white
+            transition
             hover:bg-blue-700
           "
         >
           إرسال
         </button>
-
       </div>
-
     </Card>
   );
 }
