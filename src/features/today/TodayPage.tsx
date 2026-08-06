@@ -3,8 +3,16 @@ import EventInputCard from "./components/EventInputCard";
 import EventCard from "./components/EventCard";
 import ReportButton from "../../components/ui/ReportButton";
 import { useEvents } from "../../hooks/useEvents";
+import { useState } from "react";
+import type { Event } from "../../models/Event";
+import ActionSheet from "../../components/ui/ActionSheet";
+
+
 
 export default function TodayPage() {
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const {
     events,
     addEvent,
@@ -34,6 +42,10 @@ export default function TodayPage() {
               key={event.id}
               message={event.message}
               time={event.time}
+              onMoreClick={() => {
+                setSelectedEvent(event);
+                setSheetOpen(true);
+              }}
             />
           ))}
       </div>
@@ -43,6 +55,34 @@ export default function TodayPage() {
           console.log("Generate Report");
         }}
       />
+
+<ActionSheet
+  open={sheetOpen}
+  title="خيارات الحدث"
+  onClose={() => setSheetOpen(false)}
+  actions={[
+    {
+      label: "✏️ تعديل",
+      onClick: () => {
+        console.log("Edit", selectedEvent);
+      },
+    },
+    {
+      label: "📌 تثبيت",
+      onClick: () => {
+        console.log("Pin", selectedEvent);
+      },
+    },
+    {
+      label: "🗑️ حذف",
+      danger: true,
+      onClick: () => {
+        console.log("Delete", selectedEvent);
+      },
+    },
+  ]}
+/>
+
     </main>
   );
 }
